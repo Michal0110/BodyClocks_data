@@ -1,10 +1,10 @@
 # Amplitude and continuous rhythmicity in chondrocytes and WT cartilage
 
-This analysis addresses Reviewer 1’s question about the apparent amplitude differences in Fig. 1B and Reviewer 3’s question about the effect of classifying genes at a significance threshold. It uses the corrected dexamethasone times and the same expression tables as the revised manuscript.
+This directory contains two analyses of the three chondrocyte cultures and WT cartilage. The first describes peak-to-trough amplitudes among genes called rhythmic by RAIN in each dataset. The second compares RAIN evidence for rhythmicity and CircaCompare relative amplitude across all genes tested in each dataset pair, without a significance cutoff. Both use the corrected dexamethasone sample times.
 
 ## Amplitude of the RAIN-rhythmic genes
 
-For the RAIN-rhythmic genes in manuscript Fig. 1B, we used the observed log₂ peak-to-trough fold change from the manuscript scripts. Expression was averaged within each of the six four-hour clock bins, pooling replicates and, for the cultures, both cycles. A value of 1 denotes a twofold ratio between the largest and smallest time-bin means. Histograms use the manuscript heatmap selection (RAIN BH q ≤ 0.05), a common bin width of 0.1 and the same axes in all datasets. The detail panels magnify the interval from 0 to 2. Dashed lines mark medians. [Amplitude distributions](figures/rain_rhythmic_amplitudes.pdf) · [Counts and quartiles](tables/rain_rhythmic_amplitudes.csv)
+For genes called rhythmic by RAIN (BH q ≤ 0.05), we calculated the observed log₂ peak-to-trough fold change as in the manuscript scripts. Expression was averaged within each of the six four-hour clock bins, pooling replicates and, for the cultures, both cycles. A value of 1 denotes a twofold ratio between the largest and smallest time-bin means. Histograms use a common bin width of 0.1 and the same axes in all datasets. The detail panels magnify the interval from 0 to 2. Dashed lines mark medians. [Amplitude distributions](figures/rain_rhythmic_amplitudes.pdf) · [Counts and quartiles](tables/rain_rhythmic_amplitudes.csv)
 
 | Dataset | Rhythmic genes | Finite amplitudes | Median log₂(peak/trough) [Q1, Q3] |
 |---|---:|---:|---:|
@@ -13,7 +13,7 @@ For the RAIN-rhythmic genes in manuscript Fig. 1B, we used the observed log₂ p
 | Heat shock | 5,255 | 5,255 | 0.36 [0.25, 0.53] |
 | WT cartilage | 1,678 | 1,658 | 2.04 [1.13, 4.06] |
 
-Twenty rhythmic cartilage genes had a zero trough and therefore no finite log ratio. They contribute to the heatmap and the rank comparisons. Each histogram describes the genes selected in that dataset. The culture with the fewest calls (osmotic stress) had the largest median among the three cultures. The larger observed cartilage values need to be interpreted in light of the one-cycle sampling design, two samples per time and sensitivity of a peak-to-trough ratio to small troughs.
+Twenty rhythmic cartilage genes had a zero trough and therefore no finite log ratio. These genes remain eligible for the all-gene rank comparisons. Each histogram describes the genes selected in that dataset. The culture with the fewest calls (osmotic stress) had the largest median among the three cultures.
 
 ## Continuous agreement across all tested genes
 
