@@ -13,7 +13,7 @@ For genes called rhythmic by RAIN (BH q ≤ 0.05), we calculated the observed lo
 | Heat shock | 5,255 | 5,255 | 0.36 [0.25, 0.53] |
 | WT cartilage | 1,678 | 1,658 | 2.04 [1.13, 4.06] |
 
-Twenty rhythmic cartilage genes had a zero trough and therefore no finite log ratio. These genes remain eligible for the all-gene rank comparisons. Each histogram describes the genes selected in that dataset. The culture with the fewest calls (osmotic stress) had the largest median among the three cultures.
+CircaCompare estimated finite amplitudes for all 20 rhythmic WT cartilage genes whose observed mean expression was zero at the trough. Their log₂ peak-to-trough fold change has no finite value, so we omitted them from the fold-change histogram and its summary statistics. These genes remain eligible for the all-gene rank comparisons. Each histogram describes the genes selected in that dataset. The culture with the fewest calls (osmotic stress) had the largest median among the three cultures.
 
 ## Continuous agreement across all tested genes
 
