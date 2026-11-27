@@ -12,7 +12,7 @@ datasets <- c("osmo", "dex", "hs", "cartilage_wt")
 labels <- c(osmo = "Osmotic stress", dex = "Dexamethasone", hs = "Heat shock",
             cartilage_wt = "WT cartilage")
 stopifnot(setequal(datasets, manifest$dataset))
-rain_cutoff <- 0.05  # Only the Fig. 1B heatmaps and amplitude histograms select rhythmic genes.
+rain_cutoff <- 0.05  # Only the amplitude histograms select rhythmic genes.
 dir.create(file.path(out, "tables"), recursive = TRUE, showWarnings = FALSE)
 dir.create(file.path(out, "figures"), recursive = TRUE, showWarnings = FALSE)
 
@@ -54,18 +54,17 @@ read_dataset <- function(dataset) {
 
   # RAIN pVal measures evidence for rhythmicity. The fitted cosine amplitude
   # divided by its mesor measures oscillation size relative to mean expression.
-  genes <- data.frame(id, rain_p = rain$pVal, rain_q = rain$BH.Q, phase = rain$phase,
-                      peak_to_trough, relative_amplitude = fit$amplitude / fit$mesor)
-  list(genes = genes, expression = expression, hours = times$elapsed_or_ZT_hour)
+  data.frame(id, rain_p = rain$pVal, rain_q = rain$BH.Q, peak_to_trough,
+             relative_amplitude = fit$amplitude / fit$mesor)
 }
 
-panels <- setNames(lapply(datasets, read_dataset), datasets)
+gene_tables <- setNames(lapply(datasets, read_dataset), datasets)
 
 
-# Describe the amplitude distribution of the genes displayed in each heatmap.
+# Describe the amplitude distribution of the RAIN-rhythmic genes in each dataset.
 # A zero trough would make a log ratio undefined. Report its exclusion explicitly.
 summaries <- lapply(datasets, function(d) {
-  genes <- panels[[d]]$genes
+  genes <- gene_tables[[d]]
   selected <- genes$rain_q <= rain_cutoff
   amplitude <- genes$peak_to_trough[selected]
   finite <- amplitude[is.finite(amplitude)]
@@ -82,8 +81,8 @@ write.csv(amplitude_summary, file.path(out, "tables", "rain_rhythmic_amplitudes.
 # point towards stronger evidence or larger relative amplitude. Keep ties at
 # their average rank. No significance or shared-rhythmicity gate enters here.
 compare_pair <- function(pair) {
-  a <- panels[[pair[1]]]$genes
-  b <- panels[[pair[2]]]$genes
+  a <- gene_tables[[pair[1]]]
+  b <- gene_tables[[pair[2]]]
   shared <- merge(a, b, by = "id", suffixes = c("_a", "_b"))
   n <- nrow(shared)
   percentile <- function(x) 100 * (rank(x, ties.method = "average") - 0.5) / n

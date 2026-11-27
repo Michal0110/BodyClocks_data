@@ -16,54 +16,11 @@ save_figure <- function(name, width, height, draw) {
 dataset_colours <- c(osmo = "#176A76", dex = "#B05D34", hs = "#6F579B", cartilage_wt = "#356591")
 
 
-# Fig. 1B extension. Keep each retained sample as a column, order genes by the
-# reported RAIN peak and standardise each row as in the manuscript notebooks.
-# Fix the colour scale across panels. Saturate beyond +/-2 SD for display only.
-z_colours <- colorRampPalette(c("#30599A", "#FAFAFA", "#A72F3E"))(101)
-heatmaps <- lapply(panels, function(panel) {
-  i <- which(panel$genes$rain_q <= rain_cutoff)
-  i <- i[order(panel$genes$phase[i], panel$genes$id[i])]
-  z <- t(scale(t(panel$expression[i, , drop = FALSE])))
-  stopifnot(all(is.finite(z)))
-  z[z > 2] <- 2
-  z[z < -2] <- -2
-  t(z[nrow(z):1, , drop = FALSE])
-})
-
-draw_heatmaps <- function() {
-  layout(matrix(1:5, nrow = 1), widths = c(1, 1, 1, 0.85, 0.34))
-  par(oma = c(0.3, 0.3, 0.4, 0.3), mgp = c(1.8, 0.45, 0), tcl = -0.22)
-  for (d in datasets) {
-    par(mar = c(3.1, 0.45, 3.4, 0.45))
-    z <- heatmaps[[d]]
-    hours <- panels[[d]]$hours
-    image(seq_len(nrow(z)), seq_len(ncol(z)), z, col = z_colours, zlim = c(-2, 2),
-          useRaster = TRUE, axes = FALSE, xlab = "", ylab = "", xaxs = "i", yaxs = "i",
-          xlim = c(0.5, nrow(z) + 0.5), ylim = c(0.5, ncol(z) + 0.5))
-    centres <- tapply(seq_along(hours), hours, mean)
-    # Label each sampled time; multiple columns at a time are individual replicates.
-    axis(1, at = centres, labels = names(centres), cex.axis = 0.72, gap.axis = 0)
-    mtext(if (d == "cartilage_wt") "Zeitgeber time (h)" else "Hours after synchronisation", 1, 1.9)
-    mtext(labels[d], 3, 1.75, font = 2)
-    mtext(paste(format(ncol(z), big.mark = ","), "rhythmic genes"), 3, 0.4, cex = 0.86)
-  }
-  par(mar = c(3.1, 0.1, 3.4, 2))
-  plot.new()
-  plot.window(c(0, 1), c(-3, 3))
-  edges <- seq(-2, 2, length.out = length(z_colours) + 1L)
-  rect(0.2, head(edges, -1), 0.8, tail(edges, -1), col = z_colours, border = NA)
-  axis(4, at = c(-2, 0, 2), labels = c("-2", "0", "+2"), las = 1, cex.axis = 0.8)
-  mtext("Row Z", 3, 0.4, cex = 0.86)
-}
-save_figure("rhythmic_expression_heatmaps", 13, 4.5, draw_heatmaps)
-
-
 # Draw every finite peak-to-trough estimate, using the same bin width and
 # vertical scale for all four datasets. The second column magnifies 0-2 without
 # changing bins or renormalising the percentages inside the zoomed window.
 bin_width <- 0.1
-values <- lapply(panels, function(panel) {
-  g <- panel$genes
+values <- lapply(gene_tables, function(g) {
   g$peak_to_trough[g$rain_q <= rain_cutoff & is.finite(g$peak_to_trough)]
 })
 edges <- seq(0, ceiling(max(unlist(values))), by = bin_width)

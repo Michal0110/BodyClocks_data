@@ -150,14 +150,6 @@ pdf(file = "results/dexamethasone/plots/heatmap_dex.pdf", width = 10, height = 8
 draw(chm1)
 dev.off()
 
-ensure_dir("results/publication_figures")
-pdf(file = "results/publication_figures/Fig1B_heatmap_dex.pdf", width = 10, height = 8)
-draw(chm1)
-dev.off()
-png(file = "results/publication_figures/Fig1B_heatmap_dex.png", width = 10, height = 8, units = "in", res = 600)
-draw(chm1)
-dev.off()
-
 ```
 
 ```{r prepare_string_nodes}

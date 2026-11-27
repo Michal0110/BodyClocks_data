@@ -4,9 +4,7 @@ This analysis addresses Reviewer 1’s question about the apparent amplitude dif
 
 ## Amplitude of the RAIN-rhythmic genes
 
-The extended Fig. 1B shows all four datasets. Each column is one retained sample, ordered by hours after synchronisation in culture or by Zeitgeber time in WT cartilage. Within each panel, genes are ordered by RAIN peak phase and standardised across samples. The common colour scale saturates at ±2 within-gene standard deviations. Heatmap colour shows the timing of expression relative to each gene’s mean. [Four-panel heatmap](figures/rhythmic_expression_heatmaps.pdf)
-
-To quantify the oscillation size visible in these gene sets, we used the observed log₂ peak-to-trough fold change from the manuscript scripts. Expression was averaged within each of the six four-hour clock bins, pooling replicates and, for the cultures, both cycles. A value of 1 denotes a twofold ratio between the largest and smallest time-bin means. Histograms use the manuscript heatmap selection (RAIN BH q ≤ 0.05), a common bin width of 0.1 and the same axes in all datasets. The detail panels magnify the interval from 0 to 2. Dashed lines mark medians. [Amplitude distributions](figures/rain_rhythmic_amplitudes.pdf) · [Counts and quartiles](tables/rain_rhythmic_amplitudes.csv)
+For the RAIN-rhythmic genes in manuscript Fig. 1B, we used the observed log₂ peak-to-trough fold change from the manuscript scripts. Expression was averaged within each of the six four-hour clock bins, pooling replicates and, for the cultures, both cycles. A value of 1 denotes a twofold ratio between the largest and smallest time-bin means. Histograms use the manuscript heatmap selection (RAIN BH q ≤ 0.05), a common bin width of 0.1 and the same axes in all datasets. The detail panels magnify the interval from 0 to 2. Dashed lines mark medians. [Amplitude distributions](figures/rain_rhythmic_amplitudes.pdf) · [Counts and quartiles](tables/rain_rhythmic_amplitudes.csv)
 
 | Dataset | Rhythmic genes | Finite amplitudes | Median log₂(peak/trough) [Q1, Q3] |
 |---|---:|---:|---:|
@@ -30,7 +28,7 @@ RAIN evidence ranks had little agreement across the three cultures (ρ = −0.02
 
 ## Reproduction
 
-Run from the repository root using base R with Cairo PNG support. The script reads the four compressed RAIN tables and sample mapping in [revision/inputs](../../revision/inputs), then matches each gene to its [archived single-dataset fit](../circacompare/calls). It generates the two CSV tables and three figures in PDF and PNG.
+Run from the repository root using base R with Cairo PNG support. The script reads the four compressed RAIN tables and sample mapping in [revision/inputs](../../revision/inputs), then matches each gene to its [archived single-dataset fit](../circacompare/calls). It generates the two CSV tables and two figures in PDF and PNG.
 
 ```sh
 Rscript --vanilla alternative_processing/continuous_analysis/analyse.R

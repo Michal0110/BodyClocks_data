@@ -140,14 +140,6 @@ pdf(file = "results/heat_shock/plots/heatmap_hs.pdf", width = 10, height = 8)
 draw(chm1)
 dev.off()
 
-ensure_dir("results/publication_figures")
-pdf(file = "results/publication_figures/Fig1B_heatmap_hs.pdf", width = 10, height = 8)
-draw(chm1)
-dev.off()
-png(file = "results/publication_figures/Fig1B_heatmap_hs.png", width = 10, height = 8, units = "in", res = 600)
-draw(chm1)
-dev.off()
-
 hs_005 <- subset(merged, BH.Q <= 0.005)
 hs_005 <- hs_005[order(hs_005$phase),]
 rownames(hs_005) <- hs_005[,1]
