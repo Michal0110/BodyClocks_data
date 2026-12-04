@@ -125,10 +125,9 @@ multi_dataset_plot <- function(data_list, gene, show_line = TRUE, legend = TRUE)
 
 plot_multiple_genes <- function(data_list, genes, show_line = TRUE) {
   plots <- lapply(genes, function(gene) multi_dataset_plot(data_list, gene, show_line))
-  if (use_circacompare) {
-    return(wrap_plots(plots, ncol = 3, guides = "collect") & theme(legend.position = "bottom"))
-  }
-  wrap_plots(plots, ncol = 3)
+  # The 16 corrected RAIN genes fill a 4 x 4 panel with one shared dataset legend.
+  wrap_plots(plots, ncol = if (use_circacompare) 3 else 4, guides = "collect") &
+    theme(legend.position = "bottom")
 }
 
 # ── Helper: phase distribution rose plot ────────────────────────────────────
@@ -751,7 +750,7 @@ invisible(tryCatch(draw_heatmaps(), finally = dev.off()))
 knitr::include_graphics(normalizePath(figure_path("Fig1B_rhythmic_expression_heatmaps.png")))
 ```
 
-```{r Fig1C_overlapping_genes, fig.width=if (use_circacompare) 12 else 7, fig.height=if (use_circacompare) 20 else 5}
+```{r Fig1C_overlapping_genes, fig.width=12, fig.height=if (use_circacompare) 20 else 10}
 # ── 3-way stress overlap (by Ensembl ID) ────────────────────────────────────
 stress_overlap_genes <- Reduce(intersect, list(
   osmo_trimmed$Row.names,
@@ -776,12 +775,9 @@ ordered_genes  <- c(
 p_overlapping <- plot_multiple_genes(dataset_list, ordered_genes, show_line = TRUE)
 p_overlapping
 
-ggsave(figure_path("Fig1C_overlapping_genes.pdf"),
-       plot = p_overlapping, width = if (use_circacompare) 12 else 9,
-       height = if (use_circacompare) 2.3 * ceiling(length(ordered_genes) / 3) + 1 else 13)
-ggsave(figure_path("Fig1C_overlapping_genes.png"),
-       plot = p_overlapping, width = if (use_circacompare) 12 else 9,
-       height = if (use_circacompare) 2.3 * ceiling(length(ordered_genes) / 3) + 1 else 13)
+panel_height <- if (use_circacompare) 2.3 * ceiling(length(ordered_genes) / 3) + 1 else 10
+ggsave(figure_path("Fig1C_overlapping_genes.pdf"), p_overlapping, width = 12, height = panel_height)
+ggsave(figure_path("Fig1C_overlapping_genes.png"), p_overlapping, width = 12, height = panel_height)
 ```
 
 ```{r Fig2A_rose_plots_combined}
