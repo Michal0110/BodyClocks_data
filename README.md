@@ -175,8 +175,12 @@ and `data_manifest.csv`.
 
 ## Manuscript revision
 
+Version 1.1.0 corrects the sampling time of one dexamethasone-treated chondrocyte sample and regenerates the affected RAIN results, manuscript figures and supplementary tables. The correction changes the dexamethasone rhythmic-gene count from 2,008 to 2,043. Fig. 1B includes WT cartilage, and Fig. 1C shows the 16 genes shared across all four datasets. The eJTK, CircaCompare and continuous analyses assess how gene-list overlap, phase and amplitude depend on the detection method and significance threshold.
+
 [Corrected Dex RAIN, figure replacement checklist and reproducible inputs](revision/README.md)
 
 [Fixed-24-hour eJTK reviewer summary, code, calls and figures](alternative_processing/ejtk/README.md)
 
 [CircaCompare reviewer summary, test-by-test comparison, calls and manuscript figures](alternative_processing/circacompare/README.md)
+
+[Continuous analysis of amplitudes and rhythmicity ranks across all six dataset pairs](alternative_processing/continuous_analysis/README.md)

@@ -26,6 +26,10 @@ Two culture pairs showed above-chance overlap before clock exclusion. None passe
 
 Dex–HS was the only pair with shared calls and a rhythmic Bmal1 anchor in both studies. Nine of 15 genes peaked within four hours after alignment (60%, shuffled mean 37.1%, 55 of 1,000 permutations at least as concordant, p = 0.055, six-pair BH q = 0.330). Excluding Bmal1 gave 8/14 (q = 0.510). Within the clock panel, 5/7 were concordant (q = 0.720). Osmo Bmal1 had q = 0.0618. The primary three-culture phase statistic was therefore unavailable. In the sensitivity analysis using the measured Osmo Bmal1 phase, 0/6 shared clock genes met all three pairwise distance criteria (p = 1). [Phase difference for each shared gene](figures/clock_relative_phase.pdf) · [Anchor phases](results/bmal1.csv) · [Phase tests](results/phase_tests.csv) · [Per-gene classifications](results/phase_genes.csv)
 
+## Sensitivity to the candidate period
+
+An exploratory eJTK run compared 22, 23, 24, 25 and 26 h templates on the corrected sample times using a 1 h phase and asymmetry grid. Of the genes with q < 0.05 whose best template was 25 or 26 h, corrected RAIN detected 211/334 after osmotic stress, 7/7 after dexamethasone and 996/1,159 after heat shock. WT cartilage had no eJTK calls. The q value tests rhythmicity across the search. With four-hour sampling over about two cycles in culture, these results give limited evidence for a specific period differing from 24 h. [Overlap by period](period22-26/overlap_by_period.csv) · [All significant genes](period22-26/significant_genes.csv) · [Search settings](period22-26/settings.json)
+
 ## Reproduction
 
 The analysis uses all retained replicates, the corrected Dex timestamps, a fixed 24 h period, a two-hour phase/asymmetry grid, 1,000 empirical null draws per dataset and within-dataset BH on GammaP. The paper threshold is q < 0.05. The tables also include the manuscript's q ≤ 0.01 overlap analysis. The archived call files and a fresh fit from the pinned upstream code matched byte for byte for all four datasets. The comparison uses the same downstream R functions as corrected RAIN. [Settings](calls/settings.json) · [Inputs and corrected RAIN workflow](../../revision/README.md)
@@ -45,5 +49,8 @@ Rscript "$p/plot_phase.R"
 git clone https://github.com/alanlhutchison/empirical-JTK_CYCLE-with-asymmetry.git /tmp/ejtk-upstream
 git -C /tmp/ejtk-upstream checkout 0159108946cab048ed0ec77810d793c6be0f4166
 python3 "$p/run_ejtk.py" /tmp/ejtk-upstream results/tables results/ejtk_repeat --periods 24 --grid-step 2
+
+# Exploratory period search
+python3 "$p/run_ejtk.py" /tmp/ejtk-upstream results/tables results/ejtk_repeat_22_26 --periods 22 23 24 25 26 --grid-step 1
 ```
 

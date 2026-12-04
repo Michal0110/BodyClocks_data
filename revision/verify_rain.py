@@ -16,6 +16,16 @@ def page(stem):
 # Check the four-way genes by name against the labels in the exported expression panel.
 figures = Path("results/publication_figures")
 results = Path("revision/rain")
+# Fig. 1B uses the corrected RAIN calls in all four panels, including WT cartilage.
+heatmap = page("Fig1B_rhythmic_expression_heatmaps")
+for label in ("Osmotic stress", "Dexamethasone", "Heat shock", "WT cartilage"):
+    assert label in heatmap
+for row in rows(results / "detection.csv"):
+    if float(row["threshold"]) == 0.05:
+        assert f"{int(row['rhythmic']):,} rhythmic genes" in heatmap
+assert "Hours after synchronisation" in heatmap and "Zeitgeber time (h)" in heatmap
+
+
 membership = rows(results / "rhythmic_membership.csv")
 common = [g for g in membership if all(g[d] == "TRUE" for d in ("Osmo","Dex","HS","Cartilage"))]
 assert len(common) == 16 and sum(g["clock_panel"] == "TRUE" for g in common) == 9
