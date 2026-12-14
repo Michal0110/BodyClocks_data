@@ -41,11 +41,28 @@ read_circacompare_figure_inputs <- function(fit_dir, expression_dir) {
   symbols <- tables$Cartilage$mgi_symbol[match(four_way, tables$Cartilage$Row.names)]
   stopifnot(!anyNA(symbols), all(nzchar(symbols)), !anyDuplicated(symbols))
 
-  # Figure 1C plots observed replicate means and SDs at each recorded hour.
-  # Culture hours are elapsed since synchronisation and cartilage hours are ZT.
+  # Figure 1C uses culture means and SDs at each elapsed hour.
   plots <- lapply(names(ids), function(label) {
     hours <- layout$elapsed_or_ZT_hour[layout$dataset == ids[[label]]]
     y <- expression[[label]][four_way, , drop = FALSE]
+    if (label == "Cartilage") {
+      # Match build_wt_plot_data in analysis/01_cartilage.Rmd, including the
+      # order of the 1 am and 5 am samples. Two independent samples per ZT
+      # are displayed in successive cycles. Fitting still uses the recorded ZT.
+      plot_order <- c(
+        "WT_9AM_2", "WT_1PM_1", "WT_5PM_2", "WT_9PM_2", "WT_1AM_3", "WT_5AM_3",
+        "WT_9AM_3", "WT_1PM_2", "WT_5PM_3", "WT_9PM_3", "WT_1AM_2", "WT_5AM_2"
+      )
+      stopifnot(setequal(plot_order, colnames(y)), !anyDuplicated(plot_order),
+                all(hours[match(plot_order, colnames(y))] == rep(seq(2, 22, 4), 2)))
+      return(data.frame(
+        Gene = rep(symbols, times = length(plot_order)),
+        time_point = rep(seq(4, 48, 4), each = length(symbols)),
+        mean = as.vector(y[, plot_order, drop = FALSE]),
+        sd = NA_real_
+      ))
+    }
+
     do.call(rbind, lapply(sort(unique(hours)), function(h) {
       values <- y[, hours == h, drop = FALSE]
       data.frame(Gene = symbols, time_point = h, mean = rowMeans(values),

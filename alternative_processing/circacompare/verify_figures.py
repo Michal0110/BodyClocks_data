@@ -1,6 +1,7 @@
 from pathlib import Path
 import csv
 import math
+import re
 import subprocess
 from PIL import Image, ImageStat
 
@@ -29,6 +30,7 @@ def concordant_symbols(rows, flag):
 
 # Check that every intended panel has a readable single-page PDF and a nonblank PNG.
 expected = {
+    "Fig1B_heatmap_cartilage_wt",
     "Fig1C_overlapping_genes",
     "Fig1D_jaccard_4way_comparison",
     "Fig2A_rose_plots_combined",
@@ -55,6 +57,31 @@ for name in sorted(expected):
         assert max(ImageStat.Stat(image.convert("RGB")).stddev) > 10
     page = text_of(name)
     assert len(page.strip()) > 15 and page.count("\f") == 1
+
+
+# The exported CSV row index once shifted the heatmap labels by one column.
+# Check both the number of displayed samples and their hour/replicate order.
+sample_hours = read(calls / "sample_hours.csv")
+for dataset in ("osmo", "dex", "hs"):
+    page = text_of("Fig1B_heatmap_" + dataset)
+    labels = re.findall(r"\b(\d{2}h_[ABC]\d+)\b", page)
+    samples = [r for r in sample_hours if r["dataset"] == dataset]
+    assert "NA" not in page.split() and len(labels) == len(samples)
+    assert labels[0] == "04h_A2" and labels[-1] == "48h_C13"
+    for label, row in zip(labels, samples):
+        assert int(label[:2]) == int(row["elapsed_or_ZT_hour"])
+        assert label[4] == row["sample"].split("_")[-1][0].upper()
+
+
+# WT cartilage has two independent samples at each of six Zeitgeber times.
+cartilage = [r for r in sample_hours if r["dataset"] == "cartilage_wt"]
+page = text_of("Fig1B_heatmap_cartilage_wt")
+labels = re.findall(r"ZT(\d{2})_(\d+[AP]M_\d+)", page)
+assert "NA" not in page.split()
+assert [int(zt) for zt, sample in labels] == [
+    hour for hour in range(2, 24, 4) for _ in range(2)
+]
+assert ["WT_" + sample for zt, sample in labels] == [r["sample"] for r in cartilage]
 
 
 # Verify four-way gene labels and the number of rhythmic genes shown on each rose plot.

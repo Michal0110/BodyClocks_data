@@ -70,7 +70,7 @@ The native fits use the package's nominal single-series rhythmicity gate in both
 
 ## Reproduction
 
-From the repository root, use the repository R environment and Python with NumPy, pandas and SciPy. The figure workflow starts from the four bundled fit tables. It invokes the original comparison notebook and the original three Fig. 1B heatmap chunks. All 49,655 individual fits and all 14,528 native pairwise fits converged. A fresh fit reproduced all reported fit fields. Independent harmonic least-squares checks reproduced the single and pairwise significance classifications. [Fit verification](results/fit_verification.txt) · [Corrected RAIN inputs](../../revision/README.md)
+From the repository root, use the repository R environment and Python with NumPy, pandas and SciPy. The figure workflow starts from the four bundled fit tables. It invokes the original comparison notebook and the original three Fig. 1B culture heatmap chunks. The [WT cartilage heatmap](figures/Fig1B_heatmap_cartilage_wt.pdf) shows both samples side by side at each ZT, with genes ordered by CircaCompare peak time and standardised across all 12 samples. All 49,655 individual fits and all 14,528 native pairwise fits converged. A fresh fit reproduced all reported fit fields. Independent harmonic least-squares checks reproduced the single and pairwise significance classifications. [Fit verification](results/fit_verification.txt) · [Corrected RAIN inputs](../../revision/README.md)
 
 ```sh
 python3 revision/prepare_inputs.py
@@ -85,7 +85,9 @@ python3 "$p/compare_tests.py"
 python3 "$p/verify_fits.py"
 # Figure checks use Pillow and pdftotext. pdfunite combines manuscript panels.
 python3 "$p/verify_figures.py"
-pdfunite "$p"/figures/Fig*.pdf "$p"/figures/Supplementary_Figure1.pdf "$p"/figures/CircaCompare_figures.pdf
+pdfunite "$p"/figures/Fig1B_heatmap_{osmo,dex,hs,cartilage_wt}.pdf \
+  "$p"/figures/Fig1[CD]*.pdf "$p"/figures/Fig[23]*.pdf \
+  "$p"/figures/Supplementary_Figure1.pdf "$p"/figures/CircaCompare_figures.pdf
 
 # To repeat the native fit in a fresh output directory
 git clone https://github.com/RWParsons/circacompare.git /tmp/circacompare
